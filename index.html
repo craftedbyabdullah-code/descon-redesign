@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descon — Engineering Excellence Since 1977</title>
+<meta name="description" content="Descon Engineering Limited is a global EPC contractor delivering engineering, construction, power generation, chemicals, and operations & maintenance solutions.">
+<meta property="og:title" content="Descon — Engineering Excellence Since 1977">
+<meta property="og:description" content="Global EPC contractor delivering world-class engineering solutions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.descon.com">
+<link rel="canonical" href="https://www.descon.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--navy-950:#020617;--navy-900:#0a1628;--navy-800:#111d35;--navy-700:#1a2d4d;--navy-600:#243f6b;
+--blue-700:#1d4ed8;--blue-600:#2563eb;--blue-500:#3b82f6;--blue-400:#60a5fa;--blue-300:#93c5fd;
+--amber-600:#d97706;--amber-500:#f59e0b;--amber-400:#fbbf24;
+--emerald-500:#10b981;--emerald-600:#059669;
+--red-500:#ef4444;--rose-500:#f43f5e;
+--stone-50:#fafaf9;--stone-100:#f5f5f4;--stone-200:#e7e5e4;--stone-300:#d6d3d1;--stone-400:#a8a29e;--stone-500:#78716c;--stone-600:#57534e;--stone-700:#44403c;--stone-800:#292524;--stone-900:#1c1917;
+--bg:#faf9f7;--bg-alt:#f0eeeb;--surface:#ffffff;--text:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;--border:#e2e8f0;--border-light:#f1f5f9;
+--font-display:'Plus Jakarta Sans',system-ui,sans-serif;--font-serif:'DM Serif Display',Georgia,serif;--font-mono:'JetBrains Mono',monospace;
+--radius-sm:6px;--radius:12px;--radius-lg:20px;--radius-xl:28px;
+--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);--shadow-xl:0 20px 25px -5px rgba(0,0,0,.08),0 8px 10px -6px rgba(0,0,0,.04);
+--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font-display);color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5,h6{line-height:1.15;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6vw,5rem)}
+h2{font-size:clamp(2rem,4vw,3.5rem)}
+h3{font-size:clamp(1.25rem,2vw,1.75rem)}
+h4{font-size:clamp(1.1rem,1.5vw,1.35rem)}
+p{max-width:65ch}
+.container{width:100%;max-width:1400px;margin:0 auto;padding:0 clamp(1.25rem,3vw,3rem)}
+.page{display:none}
+.page.active{display:block}
+.reveal{opacity:0;transform:translateY(40px)}
+.reveal.revealed{opacity:1;transform:translateY(0);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-100%;left:1rem;z-index:10000;padding:.75rem 1.5rem;background:var(--blue-600);color:#fff;border-radius:var(--radius);font-weight:600;transition:top .2s}
+.skip-link:focus{top:1rem}
+
+/* ===================== HEADER ===================== */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.header.scrolled{background:rgba(250,249,247,.92);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 var(--border)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:80px;transition:height .4s}
+.header.scrolled .header__inner{height:64px}
+
+/* LOGO — WHITE when over hero, dark when scrolled */
+.header__logo{display:flex;align-items:center;gap:.75rem;font-weight:800;font-size:1.35rem;letter-spacing:-.03em;color:#fff;transition:color .4s}
+.header.scrolled .header__logo{color:var(--text)}
+.header__logo-mark{width:40px;height:40px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.1rem;letter-spacing:0;transition:all .4s}
+.header.scrolled .header__logo-mark{background:linear-gradient(135deg,var(--blue-600),var(--navy-800));border-color:transparent;color:#fff}
+
+/* NAV ITEMS — WHITE when over hero */
+.header__nav{display:flex;align-items:center;gap:0}
+.header__nav-item{position:relative;padding:.5rem 1rem;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.7);transition:color .3s;cursor:pointer;letter-spacing:.01em}
+.header__nav-item:hover,.header__nav-item.active{color:#fff}
+.header.scrolled .header__nav-item{color:var(--text-secondary)}
+.header.scrolled .header__nav-item:hover,.header.scrolled .header__nav-item.active{color:var(--text)}
+.header__nav-item::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:#fff;transform:scaleX(0);transition:transform .3s var(--ease-out)}
+.header.scrolled .header__nav-item::after{background:var(--blue-600)}
+.header__nav-item:hover::after,.header__nav-item.active::after{transform:scaleX(1)}
+
+/* HEADER ACTIONS */
+.header__actions{display:flex;align-items:center;gap:1rem}
+.header__cta{padding:.6rem 1.5rem;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:var(--radius);font-weight:600;font-size:.875rem;transition:all .3s var(--ease-out);letter-spacing:.01em}
+.header__cta:hover{background:#fff;color:var(--navy-900);transform:translateY(-1px)}
+.header.scrolled .header__cta{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+.header.scrolled .header__cta:hover{background:var(--navy-800);border-color:var(--navy-800)}
+
+/* HAMBURGER — WHITE */
+.header__menu-btn{display:none;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.header__menu-btn span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s var(--ease-out)}
+.header.scrolled .header__menu-btn span{background:var(--text)}
+.header__menu-btn.open span:nth-child(1){transform:rotate(45deg) translate(3px,3px)}
+.header__menu-btn.open span:nth-child(2){opacity:0}
+.header__menu-btn.open span:nth-child(3){transform:rotate(-45deg) translate(3px,-3px)}
+
+/* ===================== MEGA MENU ===================== */
+.mega-menu{position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .3s var(--ease-out);pointer-events:none;box-shadow:var(--shadow-xl)}
+.mega-menu.open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:all}
+.mega-menu__inner{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.5rem 0}
+.mega-menu__col-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);margin-bottom:1rem}
+.mega-menu__link{display:flex;align-items:flex-start;gap:.75rem;padding:.6rem .75rem;border-radius:var(--radius-sm);transition:background .2s;margin:0 -.75rem;cursor:pointer}
+.mega-menu__link:hover{background:var(--stone-100)}
+.mega-menu__link-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;background:var(--stone-100);color:var(--blue-600)}
+.mega-menu__link-text h4{font-size:.875rem;font-weight:600;margin-bottom:.15rem}
+.mega-menu__link-text p{font-size:.75rem;color:var(--text-muted);line-height:1.4}
+
+/* ===================== HERO ===================== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero--page{min-height:60vh}
+.hero__bg{position:absolute;inset:0;z-index:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover}
+.hero__overlay{position:absolute;inset:0;z-index:1}
+.hero__overlay--dark{background:linear-gradient(135deg,rgba(2,6,23,.88) 0%,rgba(10,22,40,.75) 50%,rgba(2,6,23,.6) 100%)}
+.hero__overlay--gradient{background:linear-gradient(180deg,rgba(2,6,23,.92) 0%,rgba(10,22,40,.7) 60%,rgba(2,6,23,.85) 100%)}
+.hero__noise{position:absolute;inset:0;z-index:2;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px}
+.hero__content{position:relative;z-index:3;color:#fff;max-width:900px}
+.hero__badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:100px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2rem;backdrop-filter:blur(10px)}
+.hero__badge-dot{width:6px;height:6px;background:var(--amber-500);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero__title{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero__title span{display:block;background:linear-gradient(135deg,var(--blue-300),var(--amber-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero__subtitle{font-size:clamp(1rem,1.5vw,1.25rem);color:rgba(255,255,255,.7);max-width:550px;line-height:1.7;margin-bottom:2.5rem;font-weight:400}
+.hero__actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:var(--radius);font-weight:600;font-size:.9rem;transition:all .3s var(--ease-out);letter-spacing:.01em;cursor:pointer}
+.btn--primary{background:var(--blue-600);color:#fff}
+.btn--primary:hover{background:var(--blue-700);transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,.3)}
+.btn--outline{border:1.5px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(4px)}
+.btn--outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.btn--dark{background:var(--navy-900);color:#fff}
+.btn--dark:hover{background:var(--navy-800);transform:translateY(-2px);box-shadow:0 8px 25px rgba(10,22,40,.3)}
+.btn--ghost{color:var(--blue-600);padding:.85rem 0;font-weight:600}
+.btn--ghost:hover{gap:.75rem}
+.btn--ghost svg{transition:transform .3s var(--ease-out)}
+.btn--ghost:hover svg{transform:translateX(4px)}
+.btn--white{background:#fff;color:var(--navy-900)}
+.btn--white:hover{background:var(--stone-100);transform:translateY(-2px)}
+.btn--amber{background:var(--amber-500);color:var(--navy-950)}
+.btn--amber:hover{background:var(--amber-400);transform:translateY(-2px)}
+
+/* HERO STATS */
+.hero__stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.hero__stat-number{font-family:var(--font-mono);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;color:#fff;letter-spacing:-.02em}
+.hero__stat-label{font-size:.8rem;color:rgba(255,255,255,.5);font-weight:500;margin-top:.25rem;letter-spacing:.03em}
+
+/* ===================== SECTIONS ===================== */
+.section{padding:clamp(4rem,8vw,8rem) 0;position:relative}
+.section--dark{background:var(--navy-950);color:#fff}
+.section--alt{background:var(--stone-50)}
+.section__header{max-width:700px;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.section__header.centered{text-align:center;margin-left:auto;margin-right:auto}
+.section__eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--blue-600);margin-bottom:1rem}
+.section--dark .section__eyebrow{color:var(--blue-400)}
+.section__eyebrow::before{content:'';width:20px;height:2px;background:var(--blue-600);border-radius:2px}
+.section--dark .section__eyebrow::before{background:var(--blue-400)}
+.section__title{margin-bottom:1rem}
+.section--dark .section__title{color:#fff}
+.section__desc{font-size:clamp(1rem,1.3vw,1.15rem);color:var(--text-secondary);line-height:1.7}
+.section--dark .section__desc{color:rgba(255,255,255,.6)}
+
+/* GRIDS */
+.grid{display:grid;gap:1.5rem}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--4{grid-template-columns:repeat(4,1fr)}
+.grid--6{grid-template-columns:repeat(6,1fr)}
+.grid--featured{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+
+/* CARDS */
+.card{background:var(--surface);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-light);transition:all .4s var(--ease-out);position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl);border-color:var(--border)}
+.card__image{position:relative;overflow:hidden;aspect-ratio:16/10}
+.card__image img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.card:hover .card__image img{transform:scale(1.05)}
+.card__image-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5) 100%)}
+.card__body{padding:1.5rem}
+.card__tag{display:inline-block;padding:.25rem .75rem;background:var(--stone-100);border-radius:100px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:.75rem}
+.card__title{font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
+.card__text{font-size:.9rem;color:var(--text-secondary);line-height:1.6}
+.card__meta{display:flex;align-items:center;gap:1rem;margin-top:1rem;font-size:.8rem;color:var(--text-muted)}
+.card__link{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;color:var(--blue-600);margin-top:1rem;transition:gap .3s var(--ease-out)}
+.card__link:hover{gap:.6rem}
+
+/* DIVISION CARDS */
+.div-card{position:relative;border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;min-height:360px}
+.div-card__bg{position:absolute;inset:0}
+.div-card__bg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.div-card:hover .div-card__bg img{transform:scale(1.08)}
+.div-card__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.2) 0%,rgba(2,6,23,.85) 100%);transition:background .4s}
+.div-card:hover .div-card__overlay{background:linear-gradient(180deg,rgba(2,6,23,.1) 0%,rgba(2,6,23,.9) 100%)}
+.div-card__content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:2rem;color:#fff}
+.div-card__icon{width:48px;height:48px;background:rgba(255,255,255,.1);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1rem;backdrop-filter:blur(10px)}
+.div-card__title{font-size:1.35rem;font-weight:700;margin-bottom:.5rem}
+.div-card__desc{font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.5;margin-bottom:1rem}
+.div-card__arrow{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s var(--ease-out);backdrop-filter:blur(4px)}
+.div-card:hover .div-card__arrow{background:var(--blue-600);transform:translate(4px,-4px)}
+.div-card--featured{grid-column:span 2;min-height:440px}
+
+/* STAT BANNER */
+.stat-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-banner__item{padding:3rem 2rem;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.stat-banner__item:last-child{border-right:none}
+.stat-banner__number{font-family:var(--font-mono);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;letter-spacing:-.03em;background:linear-gradient(135deg,#fff,var(--blue-300));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-banner__label{font-size:.85rem;color:rgba(255,255,255,.5);margin-top:.5rem;font-weight:500}
+
+/* SPLIT SECTION */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.split--reverse{direction:rtl}
+.split--reverse > *{direction:ltr}
+.split__image{border-radius:var(--radius-xl);overflow:hidden;position:relative;aspect-ratio:4/3}
+.split__image img{width:100%;height:100%;object-fit:cover}
+.split__image-badge{position:absolute;bottom:1.5rem;left:1.5rem;padding:.5rem 1rem;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);border-radius:var(--radius);color:#fff;font-size:.8rem;font-weight:600}
+
+/* FEATURE STRIP */
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius-xl);overflow:hidden}
+.feature-strip__item{background:var(--surface);padding:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.feature-strip__icon{width:48px;height:48px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.feature-strip__icon--blue{background:rgba(37,99,235,.08);color:var(--blue-600)}
+.feature-strip__icon--amber{background:rgba(245,158,11,.08);color:var(--amber-600)}
+.feature-strip__icon--emerald{background:rgba(16,185,129,.08);color:var(--emerald-600)}
+.feature-strip__title{font-size:1.1rem;font-weight:700}
+.feature-strip__text{font-size:.9rem;color:var(--text-secondary);line-height:1.6}
+
+/* PROJECT CARDS */
+.project-card{position:relative;border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.project-card__bg{position:absolute;inset:0}
+.project-card__bg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.project-card:hover .project-card__bg img{transform:scale(1.08)}
+.project-card__overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(2,6,23,.9) 100%)}
+.project-card__content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:1.75rem;color:#fff}
+.project-card__category{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--amber-400);margin-bottom:.5rem}
+.project-card__title{font-size:1.25rem;font-weight:700;margin-bottom:.25rem}
+.project-card__location{font-size:.85rem;color:rgba(255,255,255,.6)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:3rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--blue-600),var(--blue-600) 50%,var(--border))}
+.timeline__item{position:relative;padding-bottom:3rem}
+.timeline__item:last-child{padding-bottom:0}
+.timeline__dot{position:absolute;left:-3rem;top:.25rem;width:12px;height:12px;background:var(--blue-600);border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--blue-600)}
+.timeline__year{font-family:var(--font-mono);font-size:.8rem;font-weight:600;color:var(--blue-600);margin-bottom:.35rem;letter-spacing:.05em}
+.timeline__title{font-size:1.15rem;font-weight:700;margin-bottom:.35rem}
+.timeline__text{font-size:.9rem;color:var(--text-secondary);line-height:1.6}
+
+/* LEADERSHIP */
+.leader-card{text-align:center}
+.leader-card__image{width:100%;aspect-ratio:1;border-radius:var(--radius-xl);overflow:hidden;margin-bottom:1.25rem;position:relative;background:var(--stone-100)}
+.leader-card__image img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%);transition:filter .4s}
+.leader-card:hover .leader-card__image img{filter:grayscale(0)}
+.leader-card__name{font-size:1.1rem;font-weight:700}
+.leader-card__title{font-size:.85rem;color:var(--blue-600);font-weight:600;margin-top:.15rem}
+.leader-card__bio{font-size:.8rem;color:var(--text-muted);margin-top:.5rem;line-height:1.5}
+
+/* VALUE CARD */
+.value-card{padding:2rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface);transition:all .3s var(--ease-out)}
+.value-card:hover{border-color:var(--blue-400);box-shadow:0 0 0 1px var(--blue-400)}
+.value-card__number{font-family:var(--font-mono);font-size:.7rem;font-weight:600;color:var(--blue-600);margin-bottom:.75rem;letter-spacing:.1em}
+.value-card__title{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.value-card__text{font-size:.9rem;color:var(--text-secondary);line-height:1.6}
+
+/* NEWS CARD */
+.news-card{display:flex;gap:1.5rem;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border-light);background:var(--surface);transition:all .3s var(--ease-out)}
+.news-card:hover{border-color:var(--border);box-shadow:var(--shadow-lg)}
+.news-card__image{width:200px;flex-shrink:0;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10}
+.news-card__image img{width:100%;height:100%;object-fit:cover}
+.news-card__body{display:flex;flex-direction:column}
+.news-card__date{font-size:.75rem;color:var(--text-muted);font-weight:500;margin-bottom:.35rem}
+.news-card__title{font-size:1.05rem;font-weight:700;margin-bottom:.35rem;line-height:1.35}
+.news-card__text{font-size:.85rem;color:var(--text-secondary);line-height:1.5}
+
+/* MAP SECTION */
+.global-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.location-card{display:flex;align-items:flex-start;gap:1rem;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);transition:all .3s var(--ease-out)}
+.location-card:hover{border-color:var(--blue-400);box-shadow:var(--shadow)}
+.location-card__flag{font-size:1.5rem;line-height:1}
+.location-card__info h4{font-size:1rem;font-weight:700}
+.location-card__info p{font-size:.85rem;color:var(--text-secondary);margin-top:.15rem}
+
+/* FORM */
+.form-group{margin-bottom:1.25rem}
+.form-label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.5rem;color:var(--text)}
+.form-input,.form-select,.form-textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);font-family:var(--font-display);font-size:.9rem;transition:all .2s;background:var(--surface);color:var(--text)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.form-textarea{resize:vertical;min-height:140px}
+
+/* FOOTER */
+.footer{background:var(--navy-950);color:rgba(255,255,255,.7);padding:5rem 0 0}
+.footer__top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer__brand{max-width:320px}
+.footer__brand-name{font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:1rem;letter-spacing:-.02em}
+.footer__brand-desc{font-size:.85rem;line-height:1.7;margin-bottom:1.5rem}
+.footer__social{display:flex;gap:.75rem}
+.footer__social a{width:40px;height:40px;border-radius:var(--radius);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);transition:all .2s;font-size:.9rem}
+.footer__social a:hover{background:var(--blue-600);color:#fff}
+.footer__col-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer__links{display:flex;flex-direction:column;gap:.6rem}
+.footer__link{font-size:.875rem;color:rgba(255,255,255,.6);transition:color .2s;cursor:pointer}
+.footer__link:hover{color:#fff}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;font-size:.8rem;color:rgba(255,255,255,.35)}
+.footer__bottom-links{display:flex;gap:1.5rem}
+.footer__bottom-links a{color:rgba(255,255,255,.35);transition:color .2s}
+.footer__bottom-links a:hover{color:rgba(255,255,255,.7)}
+
+/* PAGE HERO */
+.page-hero{position:relative;min-height:50vh;display:flex;align-items:flex-end;padding-bottom:4rem;overflow:hidden}
+.page-hero__bg{position:absolute;inset:0}
+.page-hero__bg img{width:100%;height:100%;object-fit:cover}
+.page-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.7) 0%,rgba(2,6,23,.9) 100%)}
+.page-hero__content{position:relative;z-index:2;color:#fff;max-width:700px}
+.page-hero__breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
+.page-hero__breadcrumb a{color:rgba(255,255,255,.5);transition:color .2s;cursor:pointer}
+.page-hero__breadcrumb a:hover{color:#fff}
+.page-hero__title{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1rem}
+.page-hero__subtitle{font-size:1.1rem;color:rgba(255,255,255,.7);line-height:1.7}
+
+/* TABS */
+.tabs{display:flex;gap:.25rem;background:var(--stone-100);padding:.25rem;border-radius:var(--radius);margin-bottom:2rem;width:fit-content;flex-wrap:wrap}
+.tab{padding:.6rem 1.25rem;border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;color:var(--text-secondary);transition:all .2s;cursor:pointer}
+.tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.tab:hover:not(.active){color:var(--text)}
+
+/* CONTACT INFO */
+.contact-card{padding:2rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)}
+.contact-card__icon{width:48px;height:48px;border-radius:var(--radius);background:rgba(37,99,235,.08);display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--blue-600);margin-bottom:1rem}
+.contact-card__title{font-size:1.1rem;font-weight:700;margin-bottom:.75rem}
+.contact-card__detail{font-size:.9rem;color:var(--text-secondary);line-height:1.7}
+
+/* CTA BANNER */
+.cta-banner{position:relative;border-radius:var(--radius-xl);overflow:hidden;padding:4rem;min-height:300px;display:flex;align-items:center}
+.cta-banner__bg{position:absolute;inset:0}
+.cta-banner__bg img{width:100%;height:100%;object-fit:cover}
+.cta-banner__overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(2,6,23,.9),rgba(10,22,40,.85))}
+.cta-banner__content{position:relative;z-index:2;color:#fff;max-width:600px}
+.cta-banner__title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:1rem}
+.cta-banner__text{font-size:1rem;color:rgba(255,255,255,.7);margin-bottom:2rem;line-height:1.6}
+
+/* JOB CARD */
+.job-card{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem;border-radius:var(--radius-lg);border:1px solid var(--border);transition:all .3s var(--ease-out);cursor:pointer}
+.job-card:hover{border-color:var(--blue-400);box-shadow:var(--shadow);transform:translateX(4px)}
+.job-card__title{font-size:1.05rem;font-weight:700}
+.job-card__meta{display:flex;gap:1.5rem;margin-top:.35rem}
+.job-card__meta span{font-size:.8rem;color:var(--text-muted);display:flex;align-items:center;gap:.3rem}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.process-step{padding:2.5rem;border-right:1px solid var(--border);position:relative}
+.process-step:last-child{border-right:none}
+.process-step__number{font-family:var(--font-mono);font-size:.7rem;font-weight:600;color:var(--blue-600);letter-spacing:.1em;margin-bottom:1rem}
+.process-step__title{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.process-step__text{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
+
+/* MOBILE NAV */
+.mobile-nav{position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:var(--surface);transform:translateX(100%);transition:transform .4s var(--ease-out);overflow-y:auto;padding:100px 2rem 2rem}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav__link{display:block;padding:1rem 0;font-size:1.5rem;font-weight:700;border-bottom:1px solid var(--border-light);cursor:pointer}
+.mobile-nav__sub{padding-left:1rem;display:none}
+.mobile-nav__sub.open{display:block}
+.mobile-nav__sub a{display:block;padding:.5rem 0;font-size:1rem;font-weight:500;color:var(--text-secondary);cursor:pointer}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .grid--3{grid-template-columns:repeat(2,1fr)}
+  .grid--4{grid-template-columns:repeat(2,1fr)}
+  .grid--6{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr;gap:2rem}
+  .split--reverse{direction:ltr}
+  .feature-strip{grid-template-columns:1fr}
+  .stat-banner{grid-template-columns:repeat(2,1fr)}
+  .footer__top{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .div-card--featured{grid-column:span 1}
+  .mega-menu__inner{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .header__nav,.header__actions .header__cta{display:none}
+  .header__menu-btn{display:flex}
+  .hero__stats{flex-wrap:wrap;gap:1.5rem}
+  .hero__stats > *{flex:1;min-width:120px}
+  .grid--2,.grid--3,.grid--4{grid-template-columns:1fr}
+  .grid--6{grid-template-columns:repeat(2,1fr)}
+  .stat-banner{grid-template-columns:1fr}
+  .stat-banner__item{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .footer__top{grid-template-columns:1fr}
+  .footer__bottom{flex-direction:column;gap:1rem;text-align:center}
+  .page-hero{min-height:40vh;padding-bottom:2.5rem}
+  .process-grid{grid-template-columns:1fr}
+  .process-step{border-right:none;border-bottom:1px solid var(--border)}
+  .news-card{flex-direction:column}
+  .news-card__image{width:100%}
+  .job-card{flex-direction:column;align-items:flex-start;gap:1rem}
+  .cta-banner{padding:2.5rem}
+  .div-card{min-height:280px}
+  .hero__actions{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .grid--6{grid-template-columns:1fr}
+  .hero__stats{flex-direction:column}
+  .tabs{width:100%}
+  .tab{flex:1;text-align:center}
+}
+@media(min-width:1600px){.container{max-width:1500px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--stone-300);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--stone-400)}
+::selection{background:var(--blue-600);color:#fff}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px;border-radius:var(--radius-sm)}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header" role="banner">
+  <div class="container">
+    <div class="header__inner">
+      <a href="#home" class="header__logo" aria-label="Descon Home" onclick="event.preventDefault();navigate('home')">
+        <div class="header__logo-mark">D</div>
+        <span>Descon</span>
+      </a>
+      <nav class="header__nav" id="main-nav" role="navigation" aria-label="Main navigation">
+        <a class="header__nav-item" data-mega="about" tabindex="0" onclick="navigate('about')">About</a>
+        <a class="header__nav-item" data-mega="businesses" tabindex="0" onclick="navigate('engineering')">Businesses</a>
+        <a class="header__nav-item" data-mega="services" tabindex="0" onclick="navigate('services')">Services</a>
+        <a class="header__nav-item" onclick="navigate('projects')">Projects</a>
+        <a class="header__nav-item" onclick="navigate('sustainability')">Sustainability</a>
+        <a class="header__nav-item" onclick="navigate('careers')">Careers</a>
+        <a class="header__nav-item" onclick="navigate('newsroom')">News</a>
+        <a class="header__nav-item" onclick="navigate('contact')">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <button class="header__cta" onclick="navigate('contact')">Get in Touch</button>
+        <button class="header__menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEGA MENU: ABOUT -->
+  <div class="mega-menu" id="mega-about">
+    <div class="container">
+      <div class="mega-menu__inner">
+        <div>
+          <div class="mega-menu__col-title">Company</div>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">📋</div><div class="mega-menu__link-text"><h4>Overview</h4><p>Our story, mission & values</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">🏛️</div><div class="mega-menu__link-text"><h4>Our History</h4><p>Since 1977</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">🎯</div><div class="mega-menu__link-text"><h4>Vision & Mission</h4><p>What drives us forward</p></div></a>
+        </div>
+        <div>
+          <div class="mega-menu__col-title">Leadership</div>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">👤</div><div class="mega-menu__link-text"><h4>Board of Directors</h4><p>Governance & oversight</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">👥</div><div class="mega-menu__link-text"><h4>Management Team</h4><p>Executive leadership</p></div></a>
+        </div>
+        <div>
+          <div class="mega-menu__col-title">Recognition</div>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">🏆</div><div class="mega-menu__link-text"><h4>Awards</h4><p>Industry recognition</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">✅</div><div class="mega-menu__link-text"><h4>Certifications</h4><p>ISO & quality standards</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">📜</div><div class="mega-menu__link-text"><h4>Quality Policy</h4><p>Our commitment to excellence</p></div></a>
+        </div>
+        <div>
+          <div class="mega-menu__col-title">Investors</div>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">📊</div><div class="mega-menu__link-text"><h4>Financial Reports</h4><p>Annual & quarterly reports</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('about')"><div class="mega-menu__link-icon">🏛️</div><div class="mega-menu__link-text"><h4>Corporate Governance</h4><p>Policies & charters</p></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEGA MENU: BUSINESSES -->
+  <div class="mega-menu" id="mega-businesses">
+    <div class="container">
+      <div class="mega-menu__inner">
+        <a class="mega-menu__link" onclick="navigate('engineering')"><div class="mega-menu__link-icon">🔧</div><div class="mega-menu__link-text"><h4>Engineering & Construction</h4><p>EPC solutions for oil & gas, petrochemical & infrastructure</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('power')"><div class="mega-menu__link-icon">⚡</div><div class="mega-menu__link-text"><h4>Power</h4><p>Independent power generation & energy solutions</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('chemicals')"><div class="mega-menu__link-icon">🧪</div><div class="mega-menu__link-text"><h4>Chemicals</h4><p>Industrial chemicals manufacturing</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('engineering')"><div class="mega-menu__link-icon">🏭</div><div class="mega-menu__link-text"><h4>Operations & Maintenance</h4><p>Long-term O&M & shutdown management</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('engineering')"><div class="mega-menu__link-icon">🔩</div><div class="mega-menu__link-text"><h4>Manufacturing</h4><p>Pressure vessels, heat exchangers & equipment</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('engineering')"><div class="mega-menu__link-icon">🏗️</div><div class="mega-menu__link-text"><h4>Equipment Rental</h4><p>Crane, generator & heavy equipment rental</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('engineering')"><div class="mega-menu__link-icon">🌊</div><div class="mega-menu__link-text"><h4>Oil & Gas</h4><p>Upstream, midstream & downstream</p></div></a>
+        <a class="mega-menu__link" onclick="navigate('engineering')"><div class="mega-menu__link-icon">🏢</div><div class="mega-menu__link-text"><h4>Infrastructure</h4><p>Bridges, roads & civil works</p></div></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEGA MENU: SERVICES -->
+  <div class="mega-menu" id="mega-services">
+    <div class="container">
+      <div class="mega-menu__inner">
+        <div>
+          <div class="mega-menu__col-title">Engineering</div>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">📐</div><div class="mega-menu__link-text"><h4>FEED & Basic Engineering</h4><p>Front-end design & feasibility</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🖥️</div><div class="mega-menu__link-text"><h4>Detailed Engineering</h4><p>3D modeling & documentation</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🏗️</div><div class="mega-menu__link-text"><h4>Construction Management</h4><p>Civil, mechanical, piping & E&I</p></div></a>
+        </div>
+        <div>
+          <div class="mega-menu__col-title">Project Services</div>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">📋</div><div class="mega-menu__link-text"><h4>Project Management</h4><p>EPCM & PMC services</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🔄</div><div class="mega-menu__link-text"><h4>Commissioning & Start-up</h4><p>Pre-commissioning to handover</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🔍</div><div class="mega-menu__link-text"><h4>Procurement</h4><p>Global sourcing & logistics</p></div></a>
+        </div>
+        <div>
+          <div class="mega-menu__col-title">Operations</div>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🛠️</div><div class="mega-menu__link-text"><h4>Operations & Maintenance</h4><p>Long-term facility management</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">⏱️</div><div class="mega-menu__link-text"><h4>Shutdowns & Turnarounds</h4><p>Planned maintenance events</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🔩</div><div class="mega-menu__link-text"><h4>Fabrication</h4><p>ASME-stamped equipment</p></div></a>
+        </div>
+        <div>
+          <div class="mega-menu__col-title">Specialized</div>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">🚚</div><div class="mega-menu__link-text"><h4>Equipment Rental</h4><p>Cranes, generators & more</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">💼</div><div class="mega-menu__link-text"><h4>Consulting</h4><p>Technical advisory services</p></div></a>
+          <a class="mega-menu__link" onclick="navigate('services')"><div class="mega-menu__link-icon">👷</div><div class="mega-menu__link-text"><h4>Manpower Supply</h4><p>Skilled workforce solutions</p></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a class="mobile-nav__link" onclick="navigate('home')">Home</a>
+  <div class="mobile-nav__link" onclick="this.nextElementSibling.classList.toggle('open')">About <span style="float:right">+</span></div>
+  <div class="mobile-nav__sub">
+    <a onclick="navigate('about')">Overview</a><a onclick="navigate('about')">History</a><a onclick="navigate('about')">Leadership</a><a onclick="navigate('about')">Awards</a>
+  </div>
+  <div class="mobile-nav__link" onclick="this.nextElementSibling.classList.toggle('open')">Businesses <span style="float:right">+</span></div>
+  <div class="mobile-nav__sub">
+    <a onclick="navigate('engineering')">Engineering & Construction</a><a onclick="navigate('power')">Power</a><a onclick="navigate('chemicals')">Chemicals</a><a onclick="navigate('engineering')">O&M</a><a onclick="navigate('engineering')">Manufacturing</a>
+  </div>
+  <a class="mobile-nav__link" onclick="navigate('services')">Services</a>
+  <a class="mobile-nav__link" onclick="navigate('projects')">Projects</a>
+  <a class="mobile-nav__link" onclick="navigate('sustainability')">Sustainability</a>
+  <a class="mobile-nav__link" onclick="navigate('careers')">Careers</a>
+  <a class="mobile-nav__link" onclick="navigate('newsroom')">News</a>
+  <a class="mobile-nav__link" onclick="navigate('contact')">Contact</a>
+  <div style="margin-top:2rem"><button class="btn btn--primary" onclick="navigate('contact')" style="width:100%;justify-content:center">Get in Touch</button></div>
+</div>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main id="main-content">
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <section class="hero" aria-label="Welcome to Descon">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80" alt="Large-scale engineering construction project" loading="eager">
+    </div>
+    <div class="hero__overlay hero__overlay--dark"></div>
+    <div class="hero__noise"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge"><span></span> </div>
+        <h1 class="hero__title">Building the Future<br><span>of Industry</span></h1>
+        <p class="hero__subtitle">Descon is a global engineering conglomerate delivering world-class EPC, power generation, chemicals, and operations & maintenance solutions across the Middle East, South Asia, and Africa.</p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" onclick="navigate('engineering')">Explore Our Businesses →</button>
+          <button class="btn btn--outline" onclick="navigate('projects')">View Our Projects</button>
+        </div>
+        <div class="hero__stats">
+          <div><div class="hero__stat-number" data-count="47">0</div><div class="hero__stat-label">Years of Experience</div></div>
+          <div><div class="hero__stat-number" data-count="10">0</div><div class="hero__stat-label">Countries</div></div>
+          <div><div class="hero__stat-number" data-count="10000" data-suffix="+">0</div><div class="hero__stat-label">Employees</div></div>
+          <div><div class="hero__stat-number" data-count="500" data-suffix="+">0</div><div class="hero__stat-label">Projects Delivered</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Divisions -->
+  <section class="section" aria-label="Our Businesses">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__eyebrow">Our Businesses</div>
+        <h2 class="section__title">Diversified Strength Across Industries</h2>
+        <p class="section__desc">Six integrated business divisions delivering end-to-end solutions for the world's most demanding industries.</p>
+      </div>
+      <div class="grid grid--2" style="gap:1.5rem">
+        <div class="div-card div-card--featured reveal" onclick="navigate('engineering')">
+          <div class="div-card__bg"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80" alt="Engineering and Construction" loading="lazy"></div>
+          <div class="div-card__overlay"></div>
+          <div class="div-card__content">
+            <div class="div-card__icon">🔧</div>
+            <h3 class="div-card__title">Engineering & Construction</h3>
+            <p class="div-card__desc">Full-spectrum EPC contractor delivering lump-sum turnkey projects for oil & gas, petrochemical, power, and infrastructure sectors.</p>
+            <div class="div-card__arrow">→</div>
+          </div>
+        </div>
+        <div class="div-card reveal stagger-1" onclick="navigate('power')">
+          <div class="div-card__bg"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=80" alt="Power Generation" loading="lazy"></div>
+          <div class="div-card__overlay"></div>
+          <div class="div-card__content">
+            <div class="div-card__icon">⚡</div>
+            <h3 class="div-card__title">Power</h3>
+            <p class="div-card__desc">Independent power producer with multi-hundred MW capacity.</p>
+            <div class="div-card__arrow">→</div>
+          </div>
+        </div>
+        <div class="div-card reveal stagger-2" onclick="navigate('chemicals')">
+          <div class="div-card__bg"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80" alt="Chemicals" loading="lazy"></div>
+          <div class="div-card__overlay"></div>
+          <div class="div-card__content">
+            <div class="div-card__icon">🧪</div>
+            <h3 class="div-card__title">Chemicals</h3>
+            <p class="div-card__desc">Manufacturing hydrogen peroxide, caustic soda, chlorine, and specialty chemicals.</p>
+            <div class="div-card__arrow">→</div>
+          </div>
+        </div>
+        <div class="div-card reveal stagger-3" onclick="navigate('engineering')">
+          <div class="div-card__bg"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80" alt="O&M" loading="lazy"></div>
+          <div class="div-card__overlay"></div>
+          <div class="div-card__content">
+            <div class="div-card__icon">🏭</div>
+            <h3 class="div-card__title">Operations & Maintenance</h3>
+            <p class="div-card__desc">Long-term O&M contracts, shutdowns & turnarounds for refineries and plants.</p>
+            <div class="div-card__arrow">→</div>
+          </div>
+        </div>
+        <div class="div-card reveal stagger-4" onclick="navigate('engineering')">
+          <div class="div-card__bg"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Manufacturing" loading="lazy"></div>
+          <div class="div-card__overlay"></div>
+          <div class="div-card__content">
+            <div class="div-card__icon">🔩</div>
+            <h3 class="div-card__title">Manufacturing</h3>
+            <p class="div-card__desc">ASME-stamped fabrication of pressure vessels, heat exchangers, and equipment.</p>
+            <div class="div-card__arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Split -->
+  <section class="section section--alt" aria-label="About Descon">
+    <div class="container">
+      <div class="split">
+        <div class="split__image reveal">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80" alt="Descon corporate headquarters" loading="lazy">
+          <div class="split__image-badge">Est. 1977 — Lahore, Pakistan</div>
+        </div>
+        <div class="reveal stagger-2">
+          <div class="section__eyebrow">About Descon</div>
+          <h2 class="section__title" style="font-size:clamp(2rem,3.5vw,3rem)">Four Decades of Engineering Excellence</h2>
+          <p class="section__desc" style="margin-bottom:1.5rem">Founded in 1977 as a joint venture with Babcock International (UK), Descon has grown into one of Pakistan's largest engineering conglomerates and a trusted EPC partner across the Middle East, Africa, and South Asia.</p>
+          <p class="section__desc" style="margin-bottom:2rem">Part of the Dawood Hercules Group, Descon combines deep engineering expertise with diversified business operations spanning construction, power generation, chemicals, and manufacturing.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem">
+            <div><div style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--blue-600)">ISO 9001</div><div style="font-size:.85rem;color:var(--text-muted)">Quality Management</div></div>
+            <div><div style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--blue-600)">ISO 14001</div><div style="font-size:.85rem;color:var(--text-muted)">Environmental Mgmt</div></div>
+            <div><div style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--blue-600)">ISO 45001</div><div style="font-size:.85rem;color:var(--text-muted)">Occupational H&S</div></div>
+            <div><div style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--blue-600)">ASME</div><div style="font-size:.85rem;color:var(--text-muted)">U-Stamp Certified</div></div>
+          </div>
+          <button class="btn btn--dark" onclick="navigate('about')">Our Full Story →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" aria-label="Our Services">
+    <div class="container">
+      <div class="section__header centered">
+        <div class="section__eyebrow" style="justify-content:center">What We Do</div>
+        <h2 class="section__title">End-to-End Project Delivery</h2>
+        <p class="section__desc">From initial engineering studies to full-scale construction and long-term operations.</p>
+      </div>
+      <div class="feature-strip reveal">
+        <div class="feature-strip__item"><div class="feature-strip__icon feature-strip__icon--blue">📐</div><h3 class="feature-strip__title">Engineering</h3><p class="feature-strip__text">FEED, basic & detailed engineering with advanced 3D modeling.</p></div>
+        <div class="feature-strip__item"><div class="feature-strip__icon feature-strip__icon--amber">📦</div><h3 class="feature-strip__title">Procurement</h3><p class="feature-strip__text">Global supply chain management with vendor qualification.</p></div>
+        <div class="feature-strip__item"><div class="feature-strip__icon feature-strip__icon--emerald">🏗️</div><h3 class="feature-strip__title">Construction</h3><p class="feature-strip__text">Civil, mechanical, piping, electrical & instrumentation.</p></div>
+        <div class="feature-strip__item"><div class="feature-strip__icon feature-strip__icon--blue">📋</div><h3 class="feature-strip__title">Project Management</h3><p class="feature-strip__text">EPCM and PMC with rigorous cost and schedule management.</p></div>
+        <div class="feature-strip__item"><div class="feature-strip__icon feature-strip__icon--amber">🔄</div><h3 class="feature-strip__title">Operations & Maintenance</h3><p class="feature-strip__text">Long-term facility management and reliability engineering.</p></div>
+        <div class="feature-strip__item"><div class="feature-strip__icon feature-strip__icon--emerald">🔩</div><h3 class="feature-strip__title">Fabrication</h3><p class="feature-strip__text">ASME-stamped pressure vessels and process equipment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section section--alt" aria-label="Featured Projects">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem">
+        <div class="section__header" style="margin-bottom:0"><div class="section__eyebrow">Featured Projects</div><h2 class="section__title">Landmark Projects Across the Globe</h2></div>
+        <button class="btn btn--ghost" onclick="navigate('projects')">View All Projects →</button>
+      </div>
+      <div class="grid grid--3">
+        <div class="project-card reveal" onclick="navigate('projects')"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=800&q=80" alt="Refinery" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Oil & Gas</div><h3 class="project-card__title">PARCO Refinery Expansion</h3><p class="project-card__location">Multan, Pakistan</p></div></div>
+        <div class="project-card reveal stagger-1" onclick="navigate('projects')"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="Power" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Power</div><h3 class="project-card__title">HFO Power Plant</h3><p class="project-card__location">Punjab, Pakistan</p></div></div>
+        <div class="project-card reveal stagger-2" onclick="navigate('projects')"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80" alt="Infrastructure" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Infrastructure</div><h3 class="project-card__title">Highway Interchange</h3><p class="project-card__location">Lahore, Pakistan</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Presence -->
+  <section class="section section--dark" aria-label="Global Presence">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__eyebrow">Where We Operate</div>
+        <h2 class="section__title">Global Footprint, Local Expertise</h2>
+        <p class="section__desc">Operations spanning 10+ countries with world-class engineering capabilities.</p>
+      </div>
+      <div class="global-grid">
+        <div class="location-card reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇵🇰</div><div class="location-card__info"><h4 style="color:#fff">Pakistan</h4><p style="color:rgba(255,255,255,.5)">HQ — Lahore, Karachi, Islamabad, Hub</p></div></div>
+        <div class="location-card reveal stagger-1" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇦🇪</div><div class="location-card__info"><h4 style="color:#fff">UAE</h4><p style="color:rgba(255,255,255,.5)">Abu Dhabi & Dubai</p></div></div>
+        <div class="location-card reveal stagger-2" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇸🇦</div><div class="location-card__info"><h4 style="color:#fff">Saudi Arabia</h4><p style="color:rgba(255,255,255,.5)">Al Khobar / Dammam</p></div></div>
+        <div class="location-card reveal stagger-3" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇶🇦</div><div class="location-card__info"><h4 style="color:#fff">Qatar</h4><p style="color:rgba(255,255,255,.5)">Doha</p></div></div>
+        <div class="location-card reveal stagger-4" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇴🇲</div><div class="location-card__info"><h4 style="color:#fff">Oman</h4><p style="color:rgba(255,255,255,.5)">Muscat</p></div></div>
+        <div class="location-card reveal stagger-5" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇧🇭</div><div class="location-card__info"><h4 style="color:#fff">Bahrain</h4><p style="color:rgba(255,255,255,.5)">Manama</p></div></div>
+        <div class="location-card reveal stagger-6" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🇮🇶</div><div class="location-card__info"><h4 style="color:#fff">Iraq</h4><p style="color:rgba(255,255,255,.5)">Project Offices</p></div></div>
+        <div class="location-card reveal stagger-6" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="location-card__flag">🌍</div><div class="location-card__info"><h4 style="color:#fff">Africa</h4><p style="color:rgba(255,255,255,.5)">Various Project Locations</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section--dark" style="border-top:1px solid rgba(255,255,255,.06)"><div class="container"><div class="stat-banner reveal"><div class="stat-banner__item"><div class="stat-banner__number" data-count="47">0</div><div class="stat-banner__label">Years of Excellence</div></div><div class="stat-banner__item"><div class="stat-banner__number" data-count="500" data-suffix="+">0</div><div class="stat-banner__label">Projects Completed</div></div><div class="stat-banner__item"><div class="stat-banner__number" data-count="10" data-suffix="+">0</div><div class="stat-banner__label">Countries</div></div><div class="stat-banner__item"><div class="stat-banner__number" data-count="10" data-suffix="K+">0</div><div class="stat-banner__label">Team Members</div></div></div></div></section>
+
+  <!-- Sustainability -->
+  <section class="section" aria-label="Sustainability">
+    <div class="container">
+      <div class="split">
+        <div class="reveal stagger-2">
+          <div class="section__eyebrow">Sustainability & CSR</div>
+          <h2 class="section__title" style="font-size:clamp(2rem,3.5vw,3rem)">Engineering a Sustainable Future</h2>
+          <p class="section__desc" style="margin-bottom:2rem">Our commitment extends beyond project delivery — investing in safety, community, environment, and education.</p>
+          <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem">
+            <div style="display:flex;align-items:center;gap:1rem"><div style="width:40px;height:40px;border-radius:10px;background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;color:var(--emerald-600);flex-shrink:0">🛡️</div><div><div style="font-weight:700;font-size:.95rem">Safety First Culture</div><div style="font-size:.85rem;color:var(--text-secondary)">Millions of safe man-hours globally</div></div></div>
+            <div style="display:flex;align-items:center;gap:1rem"><div style="width:40px;height:40px;border-radius:10px;background:rgba(37,99,235,.1);display:flex;align-items:center;justify-content:center;color:var(--blue-600);flex-shrink:0">📚</div><div><div style="font-weight:700;font-size:.95rem">Education & Community</div><div style="font-size:.85rem;color:var(--text-secondary)">Schools, scholarships & training programs</div></div></div>
+            <div style="display:flex;align-items:center;gap:1rem"><div style="width:40px;height:40px;border-radius:10px;background:rgba(245,158,11,.1);display:flex;align-items:center;justify-content:center;color:var(--amber-600);flex-shrink:0">🌱</div><div><div style="font-weight:700;font-size:.95rem">Environmental Stewardship</div><div style="font-size:.85rem;color:var(--text-secondary)">Emissions reduction & energy efficiency</div></div></div>
+          </div>
+          <button class="btn btn--dark" onclick="navigate('sustainability')">Our CSR Commitment →</button>
+        </div>
+        <div class="split__image reveal"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1000&q=80" alt="Sustainability" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section section--alt" aria-label="Latest News">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem">
+        <div class="section__header" style="margin-bottom:0"><div class="section__eyebrow">Latest News</div><h2 class="section__title">Stay Informed</h2></div>
+        <button class="btn btn--ghost" onclick="navigate('newsroom')">All News →</button>
+      </div>
+      <div class="grid grid--3" style="gap:1.5rem">
+        <div class="card reveal"><div class="card__image"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="News" loading="lazy"></div><div class="card__body"><div class="card__tag">Project Award</div><h3 class="card__title">Descon Awarded Major EPC Contract in Saudi Arabia</h3><p class="card__text">A significant milestone expanding our Middle East portfolio.</p><a class="card__link" onclick="navigate('newsroom')">Read More →</a></div></div>
+        <div class="card reveal stagger-1"><div class="card__image"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="News" loading="lazy"></div><div class="card__body"><div class="card__tag">Milestone</div><h3 class="card__title">50 Million Safe Man-Hours Achieved</h3><p class="card__text">A testament to our unwavering HSE commitment.</p><a class="card__link" onclick="navigate('newsroom')">Read More →</a></div></div>
+        <div class="card reveal stagger-2"><div class="card__image"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80" alt="News" loading="lazy"></div><div class="card__body"><div class="card__tag">Sustainability</div><h3 class="card__title">Expanding Into Renewable Energy</h3><p class="card__text">Exploring solar and wind opportunities for the energy transition.</p><a class="card__link" onclick="navigate('newsroom')">Read More →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers CTA -->
+  <section class="section"><div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-banner__bg"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80" alt="Team" loading="lazy"></div>
+      <div class="cta-banner__overlay"></div>
+      <div class="cta-banner__content">
+        <h2 class="cta-banner__title">Build Your Career With Descon</h2>
+        <p class="cta-banner__text">Join 10,000+ professionals across the Middle East, Africa, and South Asia.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <button class="btn btn--primary" onclick="navigate('careers')">Explore Careers →</button>
+          <button class="btn btn--outline" onclick="navigate('careers')">View Open Positions</button>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80" alt="Headquarters" loading="lazy"></div>
+    <div class="page-hero__overlay"></div>
+    <div class="container"><div class="page-hero__content">
+      <div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>About Us</span></div>
+      <h1 class="page-hero__title">Engineering the Impossible Since 1977</h1>
+      <p class="page-hero__subtitle">From a joint venture in Lahore to a global engineering conglomerate — the Descon story is one of ambition, resilience, and excellence.</p>
+    </div></div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Who We Are</div><h2 class="section__title">Vision, Mission & Values</h2></div>
+      <div class="grid grid--3" style="gap:1.5rem">
+        <div class="value-card reveal"><div class="value-card__number">01 — VISION</div><h3 class="value-card__title">To Be the Preferred Global Engineering Partner</h3><p class="value-card__text">First-choice engineering partner for the world's most challenging projects.</p></div>
+        <div class="value-card reveal stagger-1"><div class="value-card__number">02 — MISSION</div><h3 class="value-card__title">Delivering Excellence Through People & Technology</h3><p class="value-card__text">World-class solutions creating lasting value for clients, shareholders, and communities.</p></div>
+        <div class="value-card reveal stagger-2"><div class="value-card__number">03 — VALUES</div><h3 class="value-card__title">Safety · Integrity · Excellence · Innovation · Teamwork</h3><p class="value-card__text">Safety is non-negotiable. Integrity guides our relationships. Excellence is our standard.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt" aria-label="History">
+    <div class="container">
+      <div class="split">
+        <div>
+          <div class="section__eyebrow">Our Journey</div>
+          <h2 class="section__title" style="font-size:clamp(2rem,3.5vw,3rem)">Milestones That Shaped Us</h2>
+          <div class="timeline" style="margin-top:2.5rem">
+            <div class="timeline__item reveal"><div class="timeline__dot"></div><div class="timeline__year">1977</div><h4 class="timeline__title">Founded as Joint Venture</h4><p class="timeline__text">Lahore, Pakistan with Babcock International (UK).</p></div>
+            <div class="timeline__item reveal stagger-1"><div class="timeline__dot"></div><div class="timeline__year">1980s</div><h4 class="timeline__title">First Major EPC Projects</h4><p class="timeline__text">Pakistan's oil & gas sector — establishing credibility.</p></div>
+            <div class="timeline__item reveal stagger-2"><div class="timeline__dot"></div><div class="timeline__year">1990s</div><h4 class="timeline__title">International Expansion</h4><p class="timeline__text">Middle East operations begin — UAE, Saudi Arabia, Oman.</p></div>
+            <div class="timeline__item reveal stagger-3"><div class="timeline__dot"></div><div class="timeline__year">2000s</div><h4 class="timeline__title">Growth & Diversification</h4><p class="timeline__text">Major O&M contracts, chemicals division, power generation.</p></div>
+            <div class="timeline__item reveal stagger-4"><div class="timeline__dot"></div><div class="timeline__year">2010s</div><h4 class="timeline__title">Global Scale</h4><p class="timeline__text">African markets, renewable energy, 10,000+ employees.</p></div>
+            <div class="timeline__item reveal stagger-5"><div class="timeline__dot"></div><div class="timeline__year">2020s</div><h4 class="timeline__title">Digital & ESG Focus</h4><p class="timeline__text">Industry 4.0, ESG commitments, energy transition.</p></div>
+          </div>
+        </div>
+        <div class="split__image reveal" style="align-self:flex-start;position:sticky;top:120px"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Heritage" loading="lazy"><div class="split__image-badge">47 Years of Excellence</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-label="Leadership">
+    <div class="container">
+      <div class="section__header"><div class="section__eyebrow">Our Leadership</div><h2 class="section__title">Guided by Visionary Leaders</h2></div>
+      <div class="grid grid--4" style="gap:2rem">
+        <div class="leader-card reveal"><div class="leader-card__image" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,.3)">👤</div><h3 class="leader-card__name">Abdul Razak Dawood</h3><div class="leader-card__title">Chairman</div><p class="leader-card__bio">Eminent industrialist and former Advisor to the PM on Commerce.</p></div>
+        <div class="leader-card reveal stagger-1"><div class="leader-card__image" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,.3)">👤</div><h3 class="leader-card__name">CEO</h3><div class="leader-card__title">Chief Executive Officer</div><p class="leader-card__bio">Leading strategic growth across all divisions.</p></div>
+        <div class="leader-card reveal stagger-2"><div class="leader-card__image" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,.3)">👤</div><h3 class="leader-card__name">CFO</h3><div class="leader-card__title">Chief Financial Officer</div><p class="leader-card__bio">Overseeing financial strategy and governance.</p></div>
+        <div class="leader-card reveal stagger-3"><div class="leader-card__image" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,.3)">👤</div><h3 class="leader-card__name">Head of E&C</h3><div class="leader-card__title">Engineering & Construction</div><p class="leader-card__bio">Leading EPC projects across continents.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--dark" aria-label="Certifications">
+    <div class="container">
+      <div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Recognition</div><h2 class="section__title">Awards & Certifications</h2></div>
+      <div class="grid grid--4" style="gap:1.5rem">
+        <div class="reveal" style="padding:2rem;border-radius:var(--radius-lg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center"><div style="font-size:2rem;margin-bottom:.75rem">🏆</div><h4 style="color:#fff;font-size:1rem;margin-bottom:.5rem">ISO 9001:2015</h4><p style="font-size:.85rem;color:rgba(255,255,255,.5)">Quality Management</p></div>
+        <div class="reveal stagger-1" style="padding:2rem;border-radius:var(--radius-lg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center"><div style="font-size:2rem;margin-bottom:.75rem">🌍</div><h4 style="color:#fff;font-size:1rem;margin-bottom:.5rem">ISO 14001:2015</h4><p style="font-size:.85rem;color:rgba(255,255,255,.5)">Environmental Management</p></div>
+        <div class="reveal stagger-2" style="padding:2rem;border-radius:var(--radius-lg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center"><div style="font-size:2rem;margin-bottom:.75rem">🛡️</div><h4 style="color:#fff;font-size:1rem;margin-bottom:.5rem">ISO 45001:2018</h4><p style="font-size:.85rem;color:rgba(255,255,255,.5)">Occupational Health & Safety</p></div>
+        <div class="reveal stagger-3" style="padding:2rem;border-radius:var(--radius-lg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center"><div style="font-size:2rem;margin-bottom:.75rem">⚙️</div><h4 style="color:#fff;font-size:1rem;margin-bottom:.5rem">ASME U-Stamp</h4><p style="font-size:.85rem;color:rgba(255,255,255,.5)">Pressure Vessel Certification</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ENGINEERING PAGE -->
+<div id="page-engineering" class="page">
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&q=80" alt="E&C" loading="lazy"></div>
+    <div class="page-hero__overlay"></div>
+    <div class="container"><div class="page-hero__content">
+      <div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <a onclick="navigate('home')">Businesses</a> <span>/</span> <span>Engineering & Construction</span></div>
+      <h1 class="page-hero__title">Engineering & Construction</h1>
+      <p class="page-hero__subtitle">Full-spectrum EPC contractor delivering lump-sum turnkey projects for oil & gas, petrochemical, power, and infrastructure sectors.</p>
+    </div></div>
+  </section>
+  <section class="section"><div class="container">
+    <div class="section__header"><div class="section__eyebrow">Capabilities</div><h2 class="section__title">Full-Lifecycle EPC Solutions</h2></div>
+    <div class="grid grid--3" style="gap:1.5rem">
+      <div class="card reveal"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">📐</div><h3 class="card__title">Engineering</h3><p class="card__text">FEED, basic, detailed engineering, 3D modeling, BIM, and process simulation.</p></div></div>
+      <div class="card reveal stagger-1"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">📦</div><h3 class="card__title">Procurement</h3><p class="card__text">Global sourcing, vendor management, logistics, and supply chain optimization.</p></div></div>
+      <div class="card reveal stagger-2"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🏗️</div><h3 class="card__title">Construction</h3><p class="card__text">Civil, mechanical, piping, electrical & instrumentation, and heavy-lift.</p></div></div>
+      <div class="card reveal stagger-3"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">📋</div><h3 class="card__title">Project Management</h3><p class="card__text">EPCM, PMC, cost control, scheduling, and risk management.</p></div></div>
+      <div class="card reveal stagger-4"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🔄</div><h3 class="card__title">Commissioning</h3><p class="card__text">Pre-commissioning, commissioning, testing, start-up, and handover.</p></div></div>
+      <div class="card reveal stagger-5"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🛠️</div><h3 class="card__title">Operations & Maintenance</h3><p class="card__text">Long-term O&M, shutdowns, turnarounds, and reliability engineering.</p></div></div>
+    </div>
+  </div></section>
+  <section class="section section--alt"><div class="container">
+    <div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Industries</div><h2 class="section__title">Sectors We Serve</h2></div>
+    <div class="grid grid--6" style="gap:1.5rem">
+      <div class="reveal" style="text-align:center;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)"><div style="font-size:1.5rem;margin-bottom:.5rem">🛢️</div><div style="font-weight:700;font-size:.9rem">Oil & Gas</div></div>
+      <div class="reveal stagger-1" style="text-align:center;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)"><div style="font-size:1.5rem;margin-bottom:.5rem">⚗️</div><div style="font-weight:700;font-size:.9rem">Petrochemical</div></div>
+      <div class="reveal stagger-2" style="text-align:center;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)"><div style="font-size:1.5rem;margin-bottom:.5rem">⚡</div><div style="font-weight:700;font-size:.9rem">Power</div></div>
+      <div class="reveal stagger-3" style="text-align:center;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)"><div style="font-size:1.5rem;margin-bottom:.5rem">🏗️</div><div style="font-weight:700;font-size:.9rem">Infrastructure</div></div>
+      <div class="reveal stagger-4" style="text-align:center;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)"><div style="font-size:1.5rem;margin-bottom:.5rem">🏭</div><div style="font-weight:700;font-size:.9rem">Industrial</div></div>
+      <div class="reveal stagger-5" style="text-align:center;padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface)"><div style="font-size:1.5rem;margin-bottom:.5rem">🧪</div><div style="font-weight:700;font-size:.9rem">Fertilizer</div></div>
+    </div>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section__header"><div class="section__eyebrow">Project Highlights</div><h2 class="section__title">Mega Projects That Define Us</h2></div>
+    <div class="grid grid--2" style="gap:1.5rem">
+      <div class="card reveal"><div class="card__image"><img src="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=800&q=80" alt="Refinery" loading="lazy"></div><div class="card__body"><div class="card__tag">Oil & Gas</div><h3 class="card__title">PARCO Refinery Expansion</h3><p class="card__text">Major EPC contract for Pakistan's flagship refinery.</p></div></div>
+      <div class="card reveal stagger-1"><div class="card__image"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Petrochemical" loading="lazy"></div><div class="card__body"><div class="card__tag">Petrochemical</div><h3 class="card__title">Petrochemical Facility — Saudi Arabia</h3><p class="card__text">Multi-discipline EPC for a major national oil company.</p></div></div>
+    </div>
+  </div></section>
+  <section class="section section--alt"><div class="container">
+    <div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Process</div><h2 class="section__title">Our Delivery Process</h2></div>
+    <div class="process-grid reveal">
+      <div class="process-step"><div class="process-step__number">01</div><h4 class="process-step__title">Study & Design</h4><p class="process-step__text">Feasibility, FEED, detailed engineering with 3D modeling.</p></div>
+      <div class="process-step"><div class="process-step__number">02</div><h4 class="process-step__title">Procure & Fabricate</h4><p class="process-step__text">Global sourcing with in-house fabrication.</p></div>
+      <div class="process-step"><div class="process-step__number">03</div><h4 class="process-step__title">Construct & Install</h4><p class="process-step__text">Multi-discipline construction with safety protocols.</p></div>
+      <div class="process-step"><div class="process-step__number">04</div><h4 class="process-step__title">Commission & Handover</h4><p class="process-step__text">Testing, start-up, and seamless handover.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- POWER PAGE -->
+<div id="page-power" class="page">
+  <section class="page-hero"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=1920&q=80" alt="Power" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <a onclick="navigate('home')">Businesses</a> <span>/</span> <span>Power</span></div><h1 class="page-hero__title">Power Generation</h1><p class="page-hero__subtitle">Independent Power Producer with multi-hundred MW capacity across HFO, gas, and emerging renewable technologies.</p></div></div></section>
+  <section class="section"><div class="container"><div class="split"><div><div class="section__eyebrow">Power Division</div><h2 class="section__title" style="font-size:clamp(2rem,3.5vw,3rem)">Reliable Power for a Growing Nation</h2><p class="section__desc" style="margin-bottom:2rem">Operating as an IPP, generating reliable electricity with high availability factors for the national grid and industrial consumers.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem"><div style="padding:1.5rem;border-radius:var(--radius-lg);background:var(--stone-50)"><div style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--blue-600)">500+</div><div style="font-size:.85rem;color:var(--text-muted)">MW Capacity</div></div><div style="padding:1.5rem;border-radius:var(--radius-lg);background:var(--stone-50)"><div style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--blue-600)">95%</div><div style="font-size:.85rem;color:var(--text-muted)">Availability</div></div></div></div><div class="split__image reveal"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1000&q=80" alt="Power plant" loading="lazy"></div></div></div></section>
+  <section class="section section--alt"><div class="container"><div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Solutions</div><h2 class="section__title">Powering the Future</h2></div><div class="grid grid--3" style="gap:1.5rem"><div class="card reveal"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🛢️</div><h3 class="card__title">HFO Power Plants</h3><p class="card__text">Heavy Fuel Oil-based reliable baseload electricity.</p></div></div><div class="card reveal stagger-1"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🔥</div><h3 class="card__title">Gas-Based Generation</h3><p class="card__text">Natural gas-fired plants with high efficiency.</p></div></div><div class="card reveal stagger-2"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">☀️</div><h3 class="card__title">Renewable Energy</h3><p class="card__text">Exploring solar and wind for the energy transition.</p></div></div></div></div></section>
+</div>
+
+<!-- CHEMICALS PAGE -->
+<div id="page-chemicals" class="page">
+  <section class="page-hero"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1920&q=80" alt="Chemicals" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <a onclick="navigate('home')">Businesses</a> <span>/</span> <span>Chemicals</span></div><h1 class="page-hero__title">Chemicals Manufacturing</h1><p class="page-hero__subtitle">Industrial chemicals including hydrogen peroxide, caustic soda, chlorine, and specialty chemicals for diverse applications.</p></div></div></section>
+  <section class="section"><div class="container"><div class="section__header"><div class="section__eyebrow">Products</div><h2 class="section__title">Industrial Chemical Portfolio</h2></div><div class="grid grid--4" style="gap:1.5rem"><div class="card reveal"><div class="card__body"><h3 class="card__title">Hydrogen Peroxide</h3><p class="card__text">Textiles, paper, water treatment, and chemical synthesis.</p></div></div><div class="card reveal stagger-1"><div class="card__body"><h3 class="card__title">Caustic Soda</h3><p class="card__text">Alumina refining, pulp & paper, detergents.</p></div></div><div class="card reveal stagger-2"><div class="card__body"><h3 class="card__title">Chlorine</h3><p class="card__text">Water disinfection, PVC, pharmaceuticals.</p></div></div><div class="card reveal stagger-3"><div class="card__body"><h3 class="card__title">Specialty Chemicals</h3><p class="card__text">Sodium perborate and custom formulations.</p></div></div></div></div></section>
+  <section class="section section--alt"><div class="container"><div class="split"><div class="split__image reveal"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&q=80" alt="Manufacturing" loading="lazy"></div><div><div class="section__eyebrow">Quality & Safety</div><h2 class="section__title" style="font-size:clamp(2rem,3.5vw,3rem)">Uncompromising Standards</h2><p class="section__desc">ISO-certified manufacturing facilities with rigorous quality management. Every product undergoes stringent testing for consistency and compliance. Safety Data Sheets available for all products.</p></div></div></div></section>
+</div>
+
+<!-- PROJECTS PAGE -->
+<div id="page-projects" class="page">
+  <section class="page-hero"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1920&q=80" alt="Projects" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>Projects</span></div><h1 class="page-hero__title">Our Projects</h1><p class="page-hero__subtitle">Landmark projects across oil & gas, petrochemicals, power, infrastructure, and industrial sectors.</p></div></div></section>
+  <section class="section"><div class="container">
+    <div class="tabs" role="tablist"><button class="tab active">All Projects</button><button class="tab">Oil & Gas</button><button class="tab">Power</button><button class="tab">Infrastructure</button><button class="tab">Petrochemical</button></div>
+    <div class="grid grid--3" style="gap:1.5rem">
+      <div class="project-card reveal"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=800&q=80" alt="Refinery" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Oil & Gas</div><h3 class="project-card__title">PARCO Refinery Expansion</h3><p class="project-card__location">Multan, Pakistan</p></div></div>
+      <div class="project-card reveal stagger-1"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="Power" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Power</div><h3 class="project-card__title">HFO Power Plant</h3><p class="project-card__location">Punjab, Pakistan</p></div></div>
+      <div class="project-card reveal stagger-2"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80" alt="Infra" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Infrastructure</div><h3 class="project-card__title">Urban Interchange</h3><p class="project-card__location">Lahore, Pakistan</p></div></div>
+      <div class="project-card reveal stagger-3"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Petro" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Petrochemical</div><h3 class="project-card__title">Petrochemical Facility</h3><p class="project-card__location">Saudi Arabia</p></div></div>
+      <div class="project-card reveal stagger-4"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80" alt="O&M" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">O&M</div><h3 class="project-card__title">Refinery Maintenance</h3><p class="project-card__location">UAE</p></div></div>
+      <div class="project-card reveal stagger-5"><div class="project-card__bg"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Industrial" loading="lazy"></div><div class="project-card__overlay"></div><div class="project-card__content"><div class="project-card__category">Industrial</div><h3 class="project-card__title">Fertilizer Plant Expansion</h3><p class="project-card__location">Pakistan</p></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="page-services" class="page">
+  <section class="page-hero"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80" alt="Services" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>Services</span></div><h1 class="page-hero__title">Our Services</h1><p class="page-hero__subtitle">Comprehensive engineering, procurement, construction, and operations services across the entire project lifecycle.</p></div></div></section>
+  <section class="section"><div class="container"><div class="grid grid--3" style="gap:1.5rem">
+    <div class="card reveal"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">📐</div><h3 class="card__title">Engineering</h3><p class="card__text">FEED, basic & detailed engineering, 3D modeling, BIM.</p></div></div>
+    <div class="card reveal stagger-1"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">📦</div><h3 class="card__title">Procurement</h3><p class="card__text">Global sourcing, vendor qualification, logistics.</p></div></div>
+    <div class="card reveal stagger-2"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🏗️</div><h3 class="card__title">Construction</h3><p class="card__text">Civil, mechanical, piping, E&I, heavy-lift.</p></div></div>
+    <div class="card reveal stagger-3"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">📋</div><h3 class="card__title">Project Management</h3><p class="card__text">EPCM, PMC, cost & schedule management.</p></div></div>
+    <div class="card reveal stagger-4"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🔄</div><h3 class="card__title">Commissioning</h3><p class="card__text">Pre-commissioning to handover.</p></div></div>
+    <div class="card reveal stagger-5"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🛠️</div><h3 class="card__title">Operations & Maintenance</h3><p class="card__text">Long-term O&M, shutdowns, turnarounds.</p></div></div>
+    <div class="card reveal stagger-6"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🔩</div><h3 class="card__title">Fabrication</h3><p class="card__text">ASME-stamped vessels, exchangers, tanks.</p></div></div>
+    <div class="card reveal stagger-6"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">🚚</div><h3 class="card__title">Equipment Rental</h3><p class="card__text">Cranes, generators, compressors.</p></div></div>
+    <div class="card reveal stagger-6"><div class="card__body"><div style="font-size:1.5rem;margin-bottom:1rem">💼</div><h3 class="card__title">Consulting</h3><p class="card__text">Technical advisory and feasibility studies.</p></div></div>
+  </div></div></section>
+</div>
+
+<!-- SUSTAINABILITY PAGE -->
+<div id="page-sustainability" class="page">
+  <section class="page-hero"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1920&q=80" alt="Sustainability" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>Sustainability</span></div><h1 class="page-hero__title">Sustainability & CSR</h1><p class="page-hero__subtitle">Our commitment to health, safety, environment, community development, and responsible business.</p></div></div></section>
+  <section class="section"><div class="container"><div class="grid grid--3" style="gap:1.5rem">
+    <div class="value-card reveal"><div class="value-card__number">01 — HSE</div><h3 class="value-card__title">Health, Safety & Environment</h3><p class="value-card__text">Safety is non-negotiable. Millions of safe man-hours with ISO 14001 and ISO 45001 certification.</p></div>
+    <div class="value-card reveal stagger-1"><div class="value-card__number">02 — COMMUNITY</div><h3 class="value-card__title">Community Development</h3><p class="value-card__text">Schools, scholarships, healthcare programs, and disaster relief across operational regions.</p></div>
+    <div class="value-card reveal stagger-2"><div class="value-card__number">03 — ENVIRONMENT</div><h3 class="value-card__title">Environmental Responsibility</h3><p class="value-card__text">Emissions reduction, waste management, energy efficiency, and water conservation.</p></div>
+  </div></div></section>
+  <section class="section section--dark"><div class="container"><div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Safety Record</div><h2 class="section__title">Safety by the Numbers</h2></div><div class="stat-banner reveal"><div class="stat-banner__item"><div class="stat-banner__number">47+</div><div class="stat-banner__label">Years of Safe Operations</div></div><div class="stat-banner__item"><div class="stat-banner__number">Millions</div><div class="stat-banner__label">Safe Man-Hours</div></div><div class="stat-banner__item"><div class="stat-banner__number">3</div><div class="stat-banner__label">ISO Certifications</div></div><div class="stat-banner__item"><div class="stat-banner__number">100%</div><div class="stat-banner__label">HSE Compliance Target</div></div></div></div></section>
+</div>
+
+<!-- CAREERS PAGE -->
+<div id="page-careers" class="page">
+  <section class="page-hero"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80" alt="Careers" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>Careers</span></div><h1 class="page-hero__title">Build Your Future With Descon</h1><p class="page-hero__subtitle">Join 10,000+ professionals across the Middle East, Africa, and South Asia on world-class engineering projects.</p></div></div></section>
+  <section class="section"><div class="container"><div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Why Descon</div><h2 class="section__title">More Than a Job</h2></div><div class="grid grid--3" style="gap:1.5rem">
+    <div class="feature-strip__item reveal" style="border-radius:var(--radius-lg);border:1px solid var(--border)"><div class="feature-strip__icon feature-strip__icon--blue">🌍</div><h3 class="feature-strip__title">Global Exposure</h3><p class="feature-strip__text">Work on landmark projects across 10+ countries.</p></div>
+    <div class="feature-strip__item reveal stagger-1" style="border-radius:var(--radius-lg);border:1px solid var(--border)"><div class="feature-strip__icon feature-strip__icon--amber">📈</div><h3 class="feature-strip__title">Career Growth</h3><p class="feature-strip__text">Clear paths, leadership programs, and learning.</p></div>
+    <div class="feature-strip__item reveal stagger-2" style="border-radius:var(--radius-lg);border:1px solid var(--border)"><div class="feature-strip__icon feature-strip__icon--emerald">🎓</div><h3 class="feature-strip__title">Learning & Development</h3><p class="feature-strip__text">Technical training and certifications support.</p></div>
+    <div class="feature-strip__item reveal stagger-3" style="border-radius:var(--radius-lg);border:1px solid var(--border)"><div class="feature-strip__icon feature-strip__icon--blue">🛡️</div><h3 class="feature-strip__title">Safety Culture</h3><p class="feature-strip__text">Industry-leading safety standards every day.</p></div>
+    <div class="feature-strip__item reveal stagger-4" style="border-radius:var(--radius-lg);border:1px solid var(--border)"><div class="feature-strip__icon feature-strip__icon--amber">💰</div><h3 class="feature-strip__title">Competitive Benefits</h3><p class="feature-strip__text">Health insurance, housing, travel, and bonuses.</p></div>
+    <div class="feature-strip__item reveal stagger-5" style="border-radius:var(--radius-lg);border:1px solid var(--border)"><div class="feature-strip__icon feature-strip__icon--emerald">🤝</div><h3 class="feature-strip__title">Inclusive Culture</h3><p class="feature-strip__text">Diverse, respectful, and collaborative workplace.</p></div>
+  </div></div></section>
+  <section class="section section--alt"><div class="container"><div class="split"><div class="split__image reveal"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1000&q=80" alt="Graduate" loading="lazy"></div><div><div class="section__eyebrow">Early Career</div><h2 class="section__title" style="font-size:clamp(2rem,3.5vw,3rem)">MTO Program</h2><p class="section__desc" style="margin-bottom:1.5rem">Our Management Trainee Officer Program develops the next generation of engineering leaders through 12-18 months of structured rotation, mentorship, and hands-on experience.</p><div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem"><div style="display:flex;align-items:center;gap:.75rem"><span style="color:var(--emerald-600)">✓</span><span style="font-size:.9rem;font-weight:500">Structured rotation across divisions</span></div><div style="display:flex;align-items:center;gap:.75rem"><span style="color:var(--emerald-600)">✓</span><span style="font-size:.9rem;font-weight:500">Senior leadership mentorship</span></div><div style="display:flex;align-items:center;gap:.75rem"><span style="color:var(--emerald-600)">✓</span><span style="font-size:.9rem;font-weight:500">International project exposure</span></div><div style="display:flex;align-items:center;gap:.75rem"><span style="color:var(--emerald-600)">✓</span><span style="font-size:.9rem;font-weight:500">Fast-track career progression</span></div></div><button class="btn btn--primary" onclick="navigate('contact')">Apply Now →</button></div></div></div></section>
+  <section class="section"><div class="container"><div class="section__header"><div class="section__eyebrow">Open Positions</div><h2 class="section__title">Find Your Role</h2></div><div style="display:flex;flex-direction:column;gap:1rem">
+    <div class="job-card reveal"><div><h3 class="job-card__title">Senior Project Manager — E&C</h3><div class="job-card__meta"><span>📍 Saudi Arabia</span><span>📁 E&C</span><span>🕐 Full-time</span></div></div><button class="btn btn--primary" style="padding:.5rem 1.25rem;font-size:.8rem" onclick="navigate('contact')">Apply →</button></div>
+    <div class="job-card reveal stagger-1"><div><h3 class="job-card__title">Mechanical Engineer</h3><div class="job-card__meta"><span>📍 Lahore</span><span>📁 Engineering</span><span>🕐 Full-time</span></div></div><button class="btn btn--primary" style="padding:.5rem 1.25rem;font-size:.8rem" onclick="navigate('contact')">Apply →</button></div>
+    <div class="job-card reveal stagger-2"><div><h3 class="job-card__title">HSE Manager</h3><div class="job-card__meta"><span>📍 UAE</span><span>📁 HSE</span><span>🕐 Full-time</span></div></div><button class="btn btn--primary" style="padding:.5rem 1.25rem;font-size:.8rem" onclick="navigate('contact')">Apply →</button></div>
+    <div class="job-card reveal stagger-3"><div><h3 class="job-card__title">Process Engineer — Chemicals</h3><div class="job-card__meta"><span>📍 Lahore</span><span>📁 Chemicals</span><span>🕐 Full-time</span></div></div><button class="btn btn--primary" style="padding:.5rem 1.25rem;font-size:.8rem" onclick="navigate('contact')">Apply →</button></div>
+    <div class="job-card reveal stagger-4"><div><h3 class="job-card__title">MTO Program</h3><div class="job-card__meta"><span>📍 Multiple</span><span>📁 Graduate</span><span>🕐 Full-time</span></div></div><button class="btn btn--primary" style="padding:.5rem 1.25rem;font-size:.8rem" onclick="navigate('contact')">Apply →</button></div>
+  </div></div></section>
+</div>
+
+<!-- NEWSROOM PAGE -->
+<div id="page-newsroom" class="page">
+  <section class="page-hero" style="min-height:35vh"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1504711434969-e33886168d7c?w=1920&q=80" alt="News" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>Newsroom</span></div><h1 class="page-hero__title">News & Media</h1></div></div></section>
+  <section class="section"><div class="container"><div style="display:flex;flex-direction:column;gap:1.5rem">
+    <div class="news-card reveal"><div class="news-card__image"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80" alt="News" loading="lazy"></div><div class="news-card__body"><div class="news-card__date">January 2025</div><h3 class="news-card__title">Major EPC Contract in Saudi Arabia</h3><p class="news-card__text">Multi-million dollar contract for a leading national oil company.</p></div></div>
+    <div class="news-card reveal stagger-1"><div class="news-card__image"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="News" loading="lazy"></div><div class="news-card__body"><div class="news-card__date">December 2024</div><h3 class="news-card__title">50 Million Safe Man-Hours</h3><p class="news-card__text">A testament to our HSE commitment across global operations.</p></div></div>
+    <div class="news-card reveal stagger-2"><div class="news-card__image"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&q=80" alt="News" loading="lazy"></div><div class="news-card__body"><div class="news-card__date">November 2024</div><h3 class="news-card__title">Renewable Energy Expansion</h3><p class="news-card__text">Exploring solar and wind as part of sustainability strategy.</p></div></div>
+    <div class="news-card reveal stagger-3"><div class="news-card__image"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&q=80" alt="News" loading="lazy"></div><div class="news-card__body"><div class="news-card__date">October 2024</div><h3 class="news-card__title">Manufacturing Capacity Expansion</h3><p class="news-card__text">New equipment enhances ASME fabrication capacity.</p></div></div>
+    <div class="news-card reveal stagger-4"><div class="news-card__image"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80" alt="News" loading="lazy"></div><div class="news-card__body"><div class="news-card__date">September 2024</div><h3 class="news-card__title">New Graduate Cohort Welcomed</h3><p class="news-card__text">MTO program latest cohort from leading universities.</p></div></div>
+  </div></div></section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <section class="page-hero" style="min-height:35vh"><div class="page-hero__bg"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="Contact" loading="lazy"></div><div class="page-hero__overlay"></div><div class="container"><div class="page-hero__content"><div class="page-hero__breadcrumb"><a onclick="navigate('home')">Home</a> <span>/</span> <span>Contact</span></div><h1 class="page-hero__title">Get in Touch</h1><p class="page-hero__subtitle">Project inquiry, career question, or partnership proposal — we'd love to hear from you.</p></div></div></section>
+  <section class="section"><div class="container"><div class="split">
+    <div><div class="section__eyebrow">Send an Inquiry</div><h2 class="section__title" style="font-size:clamp(1.8rem,3vw,2.5rem)">Contact Form</h2><form onsubmit="event.preventDefault();alert('Thank you! Our team will respond within 24-48 hours.');" style="margin-top:2rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group"><label class="form-label" for="name">Full Name *</label><input class="form-input" type="text" id="name" required placeholder="Your full name"></div>
+        <div class="form-group"><label class="form-label" for="email">Email *</label><input class="form-input" type="email" id="email" required placeholder="your@email.com"></div>
+        <div class="form-group"><label class="form-label" for="phone">Phone</label><input class="form-input" type="tel" id="phone" placeholder="+92 xxx xxxxxxx"></div>
+        <div class="form-group"><label class="form-label" for="company">Company</label><input class="form-input" type="text" id="company" placeholder="Company name"></div>
+      </div>
+      <div class="form-group"><label class="form-label" for="inquiry">Inquiry Type *</label><select class="form-select" id="inquiry" required><option value="">Select type</option><option>General</option><option>Business / Project</option><option>Careers</option><option>Media</option><option>Investors</option><option>Vendor / Supplier</option><option>Partnership</option></select></div>
+      <div class="form-group"><label class="form-label" for="message">Message *</label><textarea class="form-textarea" id="message" required placeholder="Tell us about your inquiry..."></textarea></div>
+      <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center">Submit Inquiry →</button>
+    </form></div>
+    <div><div class="section__eyebrow">Contact Info</div><h2 class="section__title" style="font-size:clamp(1.8rem,3vw,2.5rem)">Reach Us Directly</h2><div style="display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem">
+      <div class="contact-card reveal"><div class="contact-card__icon">🏢</div><h3 class="contact-card__title">Head Office</h3><div class="contact-card__detail">Descon Tower<br>18-KM Ferozepur Road<br>Lahore, Pakistan</div></div>
+      <div class="contact-card reveal stagger-1"><div class="contact-card__icon">📞</div><h3 class="contact-card__title">Phone</h3><div class="contact-card__detail">+92 42 3640 1601<br>+92 42 111 337 266</div></div>
+      <div class="contact-card reveal stagger-2"><div class="contact-card__icon">✉️</div><h3 class="contact-card__title">Email</h3><div class="contact-card__detail">info@descon.com<br>careers@descon.com<br>business@descon.com</div></div>
+      <div class="contact-card reveal stagger-3"><div class="contact-card__icon">🕐</div><h3 class="contact-card__title">Hours</h3><div class="contact-card__detail">Mon–Fri: 9AM–6PM (PKT)<br>Sat: 9AM–1PM (PKT)</div></div>
+    </div></div>
+  </div></div></section>
+  <section class="section section--alt"><div class="container"><div class="section__header centered"><div class="section__eyebrow" style="justify-content:center">Offices</div><h2 class="section__title">Find Us Worldwide</h2></div><div class="global-grid">
+    <div class="location-card reveal"><div class="location-card__flag">🇵🇰</div><div class="location-card__info"><h4>Lahore</h4><p>Head Office — Descon Tower</p></div></div>
+    <div class="location-card reveal stagger-1"><div class="location-card__flag">🇵🇰</div><div class="location-card__info"><h4>Karachi</h4><p>Regional Office</p></div></div>
+    <div class="location-card reveal stagger-2"><div class="location-card__flag">🇵🇰</div><div class="location-card__info"><h4>Islamabad</h4><p>Regional Office</p></div></div>
+    <div class="location-card reveal stagger-3"><div class="location-card__flag">🇦🇪</div><div class="location-card__info"><h4>Abu Dhabi</h4><p>Regional Office</p></div></div>
+    <div class="location-card reveal stagger-4"><div class="location-card__flag">🇦🇪</div><div class="location-card__info"><h4>Dubai</h4><p>Office</p></div></div>
+    <div class="location-card reveal stagger-5"><div class="location-card__flag">🇸🇦</div><div class="location-card__info"><h4>Al Khobar</h4><p>Office</p></div></div>
+    <div class="location-card reveal stagger-6"><div class="location-card__flag">🇶🇦</div><div class="location-card__info"><h4>Doha</h4><p>Office</p></div></div>
+    <div class="location-card reveal"><div class="location-card__flag">🇴🇲</div><div class="location-card__info"><h4>Muscat</h4><p>Office</p></div></div>
+    <div class="location-card reveal"><div class="location-card__flag">🇧🇭</div><div class="location-card__info"><h4>Manama</h4><p>Office</p></div></div>
+    <div class="location-card reveal"><div class="location-card__flag">🇮🇶</div><div class="location-card__info"><h4>Iraq</h4><p>Project Offices</p></div></div>
+    <div class="location-card reveal"><div class="location-card__flag">🌍</div><div class="location-card__info"><h4>Africa</h4><p>Project Offices</p></div></div>
+  </div></div></section>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__brand-name">Descon</div>
+        <p class="footer__brand-desc">Global engineering conglomerate delivering EPC, power, chemicals, and O&M solutions since 1977.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Company</h3>
+        <div class="footer__links">
+          <a class="footer__link" onclick="navigate('about')">About Us</a>
+          <a class="footer__link" onclick="navigate('about')">Our History</a>
+          <a class="footer__link" onclick="navigate('about')">Leadership</a>
+          <a class="footer__link" onclick="navigate('about')">Certifications</a>
+          <a class="footer__link" onclick="navigate('sustainability')">Sustainability</a>
+          <a class="footer__link" onclick="navigate('newsroom')">Newsroom</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Businesses</h3>
+        <div class="footer__links">
+          <a class="footer__link" onclick="navigate('engineering')">Engineering & Construction</a>
+          <a class="footer__link" onclick="navigate('power')">Power</a>
+          <a class="footer__link" onclick="navigate('chemicals')">Chemicals</a>
+          <a class="footer__link" onclick="navigate('engineering')">O&M</a>
+          <a class="footer__link" onclick="navigate('engineering')">Manufacturing</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__col-title">Quick Links</h3>
+        <div class="footer__links">
+          <a class="footer__link" onclick="navigate('services')">Services</a>
+          <a class="footer__link" onclick="navigate('projects')">Projects</a>
+          <a class="footer__link" onclick="navigate('careers')">Careers</a>
+          <a class="footer__link" onclick="navigate('contact')">Contact Us</a>
+          <a class="footer__link" onclick="navigate('about')">Investors</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Descon Engineering Limited. All rights reserved.</span>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===================== ROUTER =====================
+function navigate(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    closeAllMegaMenus();
+    closeMobileNav();
+    setTimeout(() => { initScrollAnimations(); animateCounters(); }, 150);
+    history.pushState(null, '', '#' + pageId);
+  }
+}
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById('page-' + hash)) navigate(hash);
+});
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash) navigate(hash);
+});
+
+// ===================== HEADER SCROLL =====================
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// ===================== MEGA MENU =====================
+const megaMenus = document.querySelectorAll('.mega-menu');
+const navItems = document.querySelectorAll('[data-mega]');
+let megaTimeout;
+
+function closeAllMegaMenus() {
+  megaMenus.forEach(m => m.classList.remove('open'));
+  navItems.forEach(n => n.classList.remove('active'));
+}
+
+navItems.forEach(item => {
+  const megaId = 'mega-' + item.dataset.mega;
+  const target = document.getElementById(megaId);
+
+  item.addEventListener('mouseenter', () => {
+    clearTimeout(megaTimeout);
+    closeAllMegaMenus();
+    if (target) { target.classList.add('open'); item.classList.add('active'); }
+  });
+
+  item.addEventListener('mouseleave', () => {
+    megaTimeout = setTimeout(closeAllMegaMenus, 250);
+  });
+});
+
+megaMenus.forEach(menu => {
+  menu.addEventListener('mouseenter', () => clearTimeout(megaTimeout));
+  menu.addEventListener('mouseleave', () => {
+    megaTimeout = setTimeout(closeAllMegaMenus, 250);
+  });
+});
+
+// ===================== MOBILE NAV =====================
+const menuBtn = document.getElementById('menu-btn');
+const mobileNav = document.getElementById('mobile-nav');
+
+menuBtn.addEventListener('click', () => {
+  menuBtn.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+
+function closeMobileNav() {
+  menuBtn.classList.remove('open');
+  mobileNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===================== SCROLL ANIMATIONS =====================
+function initScrollAnimations() {
+  const reveals = document.querySelectorAll('.reveal:not(.revealed)');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(el => observer.observe(el));
+}
+initScrollAnimations();
+
+// ===================== COUNTER ANIMATIONS =====================
+function animateCounters() {
+  const counters = document.querySelectorAll('[data-count]:not([data-animated])');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.setAttribute('data-animated', 'true');
+        const target = parseInt(entry.target.dataset.count);
+        const suffix = entry.target.dataset.suffix || '';
+        const duration = 2000;
+        const start = performance.now();
+        function update(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          entry.target.textContent = Math.floor(eased * target).toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+          else entry.target.textContent = target.toLocaleString() + suffix;
+        }
+        requestAnimationFrame(update);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => observer.observe(el));
+}
+animateCounters();
+
+// ===================== GSAP =====================
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const heroEl = document.querySelector('.hero__content');
+  if (heroEl) {
+    gsap.from('.hero__badge', { opacity: 0, y: 20, duration: 0.8, delay: 0.3 });
+    gsap.from('.hero__title', { opacity: 0, y: 40, duration: 1, delay: 0.5 });
+    gsap.from('.hero__subtitle', { opacity: 0, y: 30, duration: 0.8, delay: 0.7 });
+    gsap.from('.hero__actions', { opacity: 0, y: 20, duration: 0.8, delay: 0.9 });
+    gsap.from('.hero__stats', { opacity: 0, y: 20, duration: 0.8, delay: 1.1 });
+  }
+
+  gsap.utils.toArray('.hero__bg img, .page-hero__bg img').forEach(img => {
+    gsap.to(img, {
+      y: 100, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.hero, .page-hero'), start: 'top top', end: 'bottom top', scrub: true }
+    });
+  });
+}
+
+// ===================== TABS =====================
+document.querySelectorAll('.tabs').forEach(tabGroup => {
+  tabGroup.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabGroup.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+});
+
+// ===================== KEYBOARD =====================
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeAllMegaMenus(); closeMobileNav(); }
+});
+
+// ===================== FORM VALIDATION =====================
+document.querySelectorAll('form').forEach(form => {
+  form.querySelectorAll('[required]').forEach(input => {
+    input.addEventListener('invalid', () => { input.style.borderColor = '#ef4444'; });
+    input.addEventListener('input', () => { input.style.borderColor = ''; });
+  });
+});
+
+console.log('%c Descon Website ', 'background:linear-gradient(135deg,#2563eb,#0a1628);color:white;font-size:14px;padding:8px 16px;border-radius:6px;font-weight:bold');
+</script>
+</body>
+</html>
